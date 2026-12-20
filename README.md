@@ -1,7 +1,7 @@
 # ca-vaccine-allocation-lp
-# California Two-Wave Vaccine Allocation Model
+# Optimizing Equitable Vaccine Distribution: A Two-Wave Linear Programming Approach for California
 
-This project uses linear programming (LP) in Python (`PuLP` with the CBC solver) to figure out how to allocate a fixed supply of vaccine doses across all **58 California counties** (`39,356,104` total residents). The main goal is to look at the trade-off between setting a minimum universal coverage floor for every county and weighting allocations toward more vulnerable communities using the **CDC Social Vulnerability Index (SVI 2020)**.
+Inspired by the Biden administration's 100-day vaccine rollout plan, this project uses linear programming (LP) in Python (PuLP with the CBC solver) to allocate a fixed supply of COVID-19 vaccine doses across all 58 California counties (39,356,104 total residents). The main goal is to evaluate the trade-off between setting a minimum universal coverage floor for every county and weighting allocations toward more vulnerable communities using the CDC Social Vulnerability Index (SVI 2020).
 
 ## How It Works
 
@@ -17,7 +17,7 @@ Because the total dose supply stays the same across runs (`23.6M` doses for `39.
 I ran six scenarios to compare different universal coverage floors and two different CDC SVI equity weights:
 
 * **General Equity (`RPL_THEMES`):** Uses the overall SVI percentile ranking across all four themes.
-* **Targeted Equity (`RPL_THEME1`):** Uses **Socioeconomic Status** (poverty, unemployment, housing cost burden, and education). *(Side note: In CDC SVI 2020, Racial & Ethnic Minority Status is actually `RPL_THEME3`.)*
+* **Targeted Equity** ((`RPL_THEME1 + RPL_THEME3) / 2`): Averages Socioeconomic Status (RPL_THEME1, covering poverty, unemployment, housing cost burden, and education) and RPL_THEME3 to weight allocations toward vulnerable communities.
 
 ### A Quick Note on Pareto Optimality
 
